@@ -35,12 +35,11 @@
     .nav{height:80px;display:flex;align-items:center;justify-content:space-between;position:absolute;inset:0 0 auto;z-index:5;border-bottom:1px solid #ffffff1c}
     .logo{font-size:20px;font-weight:600;line-height:.75}
     .logo small{display:block;font-size:9px;text-align:right}
-    .nav-cta{font-size:12px;border-bottom:1px solid var(--orange);padding:8px 0}
 
     /* Hero */
     .hero{min-height:830px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 30%,#273026 0,transparent 33%),linear-gradient(115deg,#050605 45%,#111510)}
     .hero-glow{position:absolute;width:500px;height:500px;border:1px solid #f4aa342e;border-radius:50%;right:-100px;top:120px;pointer-events:none;z-index:0}
-    .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:90px;align-items:center;padding-top:70px;position:relative;z-index:1}
+    .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:90px;align-items:center;padding:110px 0 40px;position:relative;z-index:1}
     .eyebrow{font-size:11px;letter-spacing:.18em;color:var(--orange);font-weight:700;margin:0 0 22px}
     h1,h2,h3,p{margin-top:0}
     h1{font:500 clamp(50px,6vw,82px)/.98 Manrope,sans-serif;letter-spacing:-.055em;max-width:760px}
@@ -52,6 +51,14 @@
     .secondary{border:1px solid #ffffff42}
 
     /* Cards de evento / local / preço */
+    .hero-side{display:grid;gap:16px}
+    .hero-photo{margin:0;border:1px solid var(--line);background:#0d0e0d;position:relative;overflow:hidden}
+    .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:center 25%}
+    .hero-photo figcaption{padding:14px 18px;font-size:14px;border-top:1px solid var(--line)}
+    .hero-photo small{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+    .hero-side .event-card{padding:26px 30px}
+    .hero-side .event-card>strong{font-size:44px;margin:24px 0 6px}
+    .hero-side .event-card>div{margin-top:20px;padding-top:16px}
     .event-card{border:1px solid var(--line);background:#0d0e0de8;padding:38px}
     .event-card>span,.location-card>span,.price-card>small{font-size:10px;letter-spacing:.16em;color:var(--orange)}
     .event-card>strong{display:block;font:500 58px/1 Manrope;margin:45px 0 8px}
@@ -110,7 +117,6 @@
     /* Rodapé e WhatsApp flutuante */
     footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
     footer .shell{display:flex;justify-content:space-between}
-    .floating{position:fixed;right:18px;bottom:18px;background:#24d366;color:#081108;padding:14px 18px;border-radius:99px;font-size:12px;font-weight:700;z-index:10}
 
     /* Mobile */
     @media(max-width:760px){
@@ -159,7 +165,6 @@
 <body>
   <header class="nav shell">
     <a href="#" class="logo" aria-label="Voltar ao site Restaura Posteriores">restaura <small>posteriores</small></a>
-    <a class="nav-cta" href="#investimento">Garantir minha vaga</a>
   </header>
 
   <main>
@@ -171,15 +176,17 @@
           <h1>Restaurações posteriores com mais <em>segurança e previsibilidade.</em></h1>
           <p class="lead">Três dias de raciocínio clínico, demonstração e prática para transformar a execução das suas restaurações posteriores.</p>
           <div class="hero-actions">
-            <a class="primary" href="https://wa.me/5581996665450?text=Ol%C3%A1!%20Quero%20garantir%20minha%20vaga%20no%20Restaura%20Posteriores%20em%20Recife%2C%20nos%20dias%2023%2C%2024%20e%2025%20de%20novembro." target="_blank" rel="noreferrer" data-lead="quero-participar">Quero participar <span>↗</span></a>
-            <a class="secondary" href="#programa" data-scroll="programa">Conhecer a imersão</a>
+            <a class="primary" href="#programa" data-scroll="programa">Conhecer a imersão <span>↓</span></a>
           </div>
         </div>
-        <aside class="event-card">
+        <aside class="hero-side">
+          <figure class="hero-photo"><img src="/restaura-posteriores/professores.webp" alt="Ricardo Paredes e Jackelyne Sousa, professores do Restaura Posteriores" width="507" height="437" fetchpriority="high"><figcaption><b>Ricardo Paredes</b> e <b>Jackelyne Sousa</b><small>Professores do curso</small></figcaption></figure>
+        <div class="event-card">
           <span>PRÓXIMA TURMA</span>
           <strong>23, 24 e 25</strong>
           <p>de novembro · Recife/PE</p>
           <div><b>3 dias</b><small>Teoria + hands-on</small></div>
+        </div>
         </aside>
       </div>
     </section>
@@ -287,7 +294,6 @@
     </div>
   </footer>
 
-  <a class="floating" href="https://wa.me/5581996665450?text=Ol%C3%A1!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20o%20Restaura%20Posteriores%20em%20Recife." target="_blank" rel="noreferrer" data-lead="whatsapp-flutuante" aria-label="Falar no WhatsApp">WhatsApp</a>
   <script>
     // Rolagem suave até a primeira seção sobre o curso (abaixo do hero)
     document.querySelectorAll('[data-scroll]').forEach(function(a){
@@ -326,17 +332,9 @@
       var SHEET_ENDPOINT='https://script.google.com/macros/s/AKfycbwLMVcIHwMOKjsy9Co1x--pVPIAz6jE21UQRnn0Xt3d0PayN2SrdjVZ6u2ZCYD37Sczrg/exec';
       // Cada botão tem a sua mensagem de WhatsApp e o seu evento no pixel do Meta.
       var BUTTONS={
-        'quero-participar':{
-          event:'RP_QueroParticipar',
-          text:function(n){return 'Olá! Meu nome é '+n+'. Vi a página do Restaura Posteriores e quero participar da imersão em Recife, nos dias 23, 24 e 25 de novembro. Pode me passar mais informações?';}
-        },
         'falar-com-equipe':{
           event:'RP_FalarComEquipe',
           text:function(n){return 'Olá! Sou '+n+'. Quero garantir minha vaga no Restaura Posteriores em Recife (23, 24 e 25 de novembro). Como faço a inscrição?';}
-        },
-        'whatsapp-flutuante':{
-          event:'RP_WhatsAppFlutuante',
-          text:function(n){return 'Olá! Aqui é '+n+'. Tenho dúvidas sobre o Restaura Posteriores em Recife. Podem me ajudar?';}
         }
       };
       var modal=document.getElementById('leadModal');
