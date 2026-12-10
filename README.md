@@ -17,4 +17,4 @@ Toda página nova deve ter, dentro do `<head>`:
 
 Páginas hospedadas em outro projeto da Vercel (como o Hands On) levam uma cópia dos 4 arquivos na própria pasta de assets, para o ícone também aparecer no endereço `.vercel.app`.
 
-Para regerar os ícones a partir de uma logo nova: `python3 tools/gerar_favicons.py logo.webp pasta_de_saida` (requer Pillow).
+Para regerar os ícones: `python3 tools/gerar_favicons.py simbolo.png pasta_de_saida simbolo` (arquivo só com o símbolo; sem o 3º argumento o script recorta o monograma de uma logo horizontal). Requer Pillow. Os ícones atuais saíram do arquivo `Logo Santeliê - Símbolo.png` (4500 px), que não está neste repositório.
