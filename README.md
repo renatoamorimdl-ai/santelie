@@ -2,6 +2,8 @@
 
 Site principal da Santeliê (santelie.com.br). A rota `/hands-on` e a pasta `/assets/` são servidas por rewrite do projeto `hands-on-santelie` (Vercel), por isso **não usar `/assets/` neste site**.
 
+A página `/restaura-posteriores/` é a pasta `restaura-posteriores/` deste repositório, publicada direto por este projeto (não há redirecionamento). O projeto `restaura-posteriores` na Vercel publica a mesma pasta no endereço `restaura-posteriores.vercel.app`. Páginas dentro de pastas levam uma cópia dos ícones na própria pasta.
+
 ## Ícone de aba (favicon)
 
 Os ícones ficam na raiz: `favicon.ico` (16/32/48), `favicon-32.png`, `icon-192.png` e `apple-touch-icon.png`. São o monograma "S" da logo, em bege (#DFDCD8) sobre fundo preto.
